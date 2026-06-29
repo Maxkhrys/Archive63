@@ -12,6 +12,7 @@ import {
   SearchIcon,
 } from './Icons.jsx'
 import SearchOverlay from './SearchOverlay.jsx'
+import Logo from './Logo.jsx'
 
 const LINKS = [
   { to: '/shop', label: 'SHOP' },
@@ -104,12 +105,7 @@ export default function Nav() {
             aria-label="ARCHIVE63 home"
             className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0"
           >
-            <img
-              src="/archive63.svg"
-              alt="ARCHIVE63"
-              width="140"
-              className="w-[120px] md:w-[140px]"
-            />
+            <Logo className="h-10 w-[130px] md:h-12 md:w-[150px]" />
           </Link>
 
           {/* Desktop centre links */}
@@ -168,7 +164,7 @@ export default function Nav() {
             transition={{ duration: 0.2 }}
           >
             <div className="flex h-16 items-center justify-between border-b border-border-subtle px-5">
-              <img src="/archive63.svg" alt="ARCHIVE63" width="120" className="w-[120px]" />
+              <Logo className="h-10 w-[130px]" />
               <button
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowIcon, InstagramIcon, TikTokIcon } from './Icons.jsx'
+import Logo from './Logo.jsx'
 
 const SHOP = [
   { to: '/shop', label: 'All Pieces' },
@@ -31,7 +32,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-edge grid-cols-1 gap-12 px-6 py-16 md:grid-cols-4 md:px-8">
         {/* Brand */}
         <div className="md:pr-8">
-          <img src="/archive63.svg" alt="ARCHIVE63" width="160" className="w-[160px]" />
+          <Logo className="h-14 w-[180px]" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
             Streetwear, footwear, accessories &amp; curated vintage. Buy · Sell ·
             Trade · Consignment. Kilcoole, Co. Wicklow.
