@@ -258,7 +258,7 @@ export default function Product() {
 
             <Accordion title="SHIPPING & RETURNS">
               <p>
-                Dispatched from Kilkenny within 1–2 business days. Free shipping on
+                Dispatched from Kilcoole, Co. Wicklow within 1–2 business days. Free shipping on
                 orders over €150. 14-day returns on new pieces; vintage and archive
                 pieces are final sale.
               </p>

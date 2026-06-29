@@ -217,7 +217,7 @@ export default function Nav() {
               >
                 <SearchIcon width="16" height="16" /> SEARCH
               </button>
-              <span className="label-mono text-dim">KILKENNY, IE</span>
+              <span className="label-mono text-dim">KILCOOLE, WICKLOW</span>
             </div>
           </motion.div>
         )}

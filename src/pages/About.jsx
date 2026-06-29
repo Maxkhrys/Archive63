@@ -15,7 +15,7 @@ const VALUES = [
   },
   {
     title: 'COMMUNITY',
-    body: 'Built in Kilkenny, for people who care what they wear. We buy, sell and trade with our own.',
+    body: 'Built in Kilcoole, Co. Wicklow, for people who care what they wear. We buy, sell and trade with our own.',
   },
 ]
 
@@ -34,7 +34,7 @@ export default function About() {
       {/* Story + image */}
       <section className="grid grid-cols-1 gap-12 py-16 md:grid-cols-2 md:gap-16">
         <Reveal className="order-2 space-y-6 md:order-1">
-          <span className="label-mono text-accent-green">EST. KILKENNY</span>
+          <span className="label-mono text-accent-green">EST. KILCOOLE, WICKLOW</span>
           <p className="text-lg leading-relaxed text-primary">
             Archive63 began with a simple obsession: the clothes worth keeping.
             Not the disposable, not the trend-of-the-week — the pieces that hold
@@ -48,7 +48,7 @@ export default function About() {
             third, fourth life.
           </p>
           <p className="leading-relaxed text-muted">
-            Based in Kilkenny, Ireland, we curate, photograph and ship every
+            Based in Kilcoole, Co. Wicklow, we curate, photograph and ship every
             piece ourselves. The own-label sits beside the archive finds because
             the standard is the same: built to last, made to mean something.
           </p>

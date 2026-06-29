@@ -24,7 +24,7 @@ export const activeDrops = [
   {
     id: 'drop-house-label',
     name: 'ARCHIVE63 OWN LABEL — 02',
-    blurb: 'House-cut staples, made in Kilkenny.',
+    blurb: 'House-cut staples, made in Wicklow.',
     image:
       'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80',
     targetDate: Date.now() + DAY * 21 + 3600000 * 4,

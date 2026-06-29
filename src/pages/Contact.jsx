@@ -154,15 +154,24 @@ export default function Contact() {
         {/* Info */}
         <aside className="space-y-8">
           <div>
-            <h3 className="label-mono text-accent-green">STUDIO</h3>
+            <h3 className="label-mono text-accent-green">STORE</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Archive63
               <br />
-              High Street
+              Kilcoole
               <br />
-              Kilkenny, R95
+              Co. Wicklow, A63 Y4T8
               <br />
               Ireland
+            </p>
+          </div>
+
+          <div>
+            <h3 className="label-mono text-accent-green">OPENING HOURS</h3>
+            <p className="mt-3 font-mono text-sm text-primary">
+              MON – SUN
+              <br />
+              <span className="text-muted">12:00 – 20:00</span>
             </p>
           </div>
 
@@ -178,12 +187,20 @@ export default function Contact() {
 
           <div>
             <h3 className="label-mono text-accent-green">FOLLOW</h3>
+            <a
+              href="https://instagram.com/archive63__"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 block font-mono text-sm text-primary transition hover:text-accent-green"
+            >
+              @archive63__
+            </a>
             <div className="mt-3 flex items-center gap-4 text-muted">
               <a
-                href="https://instagram.com"
+                href="https://instagram.com/archive63__"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Instagram"
+                aria-label="Instagram @archive63__"
                 className="transition hover:text-accent-green"
               >
                 <InstagramIcon />

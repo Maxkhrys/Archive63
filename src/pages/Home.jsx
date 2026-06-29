@@ -61,7 +61,7 @@ function Hero() {
           transition={{ delay: 0.35, duration: 0.5 }}
           className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-muted"
         >
-          CURATED DESIGNER &amp; VINTAGE — KILKENNY
+          CURATED DESIGNER &amp; VINTAGE — KILCOOLE, WICKLOW
         </motion.p>
 
         <motion.div

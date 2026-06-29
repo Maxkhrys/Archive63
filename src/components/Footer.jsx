@@ -33,8 +33,11 @@ export default function Footer() {
         <div className="md:pr-8">
           <img src="/archive63.svg" alt="ARCHIVE63" width="160" className="w-[160px]" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-            Curated designer and vintage. A point of view, archived in Kilkenny,
-            Ireland.
+            Streetwear, footwear, accessories &amp; curated vintage. Buy · Sell ·
+            Trade · Consignment. Kilcoole, Co. Wicklow.
+          </p>
+          <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-dim">
+            A63 Y4T8 · OPEN 7 DAYS 12–8PM
           </p>
         </div>
 
@@ -95,10 +98,10 @@ export default function Footer() {
           </form>
           <div className="mt-6 flex items-center gap-4 text-muted">
             <a
-              href="https://instagram.com"
+              href="https://instagram.com/archive63__"
               target="_blank"
               rel="noreferrer"
-              aria-label="Instagram"
+              aria-label="Instagram @archive63__"
               className="transition hover:text-accent-green"
             >
               <InstagramIcon />
@@ -119,7 +122,7 @@ export default function Footer() {
       <div className="border-t border-border-subtle">
         <div className="mx-auto flex max-w-edge flex-col gap-2 px-6 py-5 md:flex-row md:items-center md:justify-between md:px-8">
           <p className="label-mono text-muted">
-            © 2026 ARCHIVE63 · KILKENNY, IRELAND
+            © 2026 ARCHIVE63 · KILCOOLE, CO. WICKLOW, IRELAND
           </p>
           <p className="label-mono text-dim">ALL RIGHTS RESERVED</p>
         </div>

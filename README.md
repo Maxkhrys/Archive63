@@ -1,7 +1,8 @@
 # ARCHIVE63
 
 A premium, editorial e-commerce front-end for **Archive63** — a mixed new & vintage
-multi-brand designer clothing store based in Kilkenny, Ireland.
+multi-brand store (streetwear, footwear, accessories & curated vintage; buy / sell /
+trade / consignment) based in Kilcoole, Co. Wicklow, Ireland. Open 7 days, 12–8pm.
 
 Dark, street-luxury, magazine-grade. Built as a fully interactive (front-end only)
 storefront: cart, wishlist, filtering, drops with live countdowns, lookbook and more.
