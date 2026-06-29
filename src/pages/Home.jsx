@@ -10,13 +10,13 @@ import { ArrowIcon } from '../components/Icons.jsx'
 import { useReducedMotion } from '../hooks/useReducedMotion.js'
 
 const HERO_IMG =
-  'https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&w=1100&q=80'
+  'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80&sat=-60'
 const EDITORIAL_IMG =
-  'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1600&q=80'
+  'https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=1600&q=80'
 const LOOK_IMGS = [
+  'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80',
   'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?auto=format&fit=crop&w=900&q=80',
+  'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=900&q=80',
 ]
 
 function Hero() {
@@ -26,79 +26,94 @@ function Hero() {
     target: ref,
     offset: ['start start', 'end start'],
   })
-  const y = useTransform(scrollYProgress, [0, 1], [-50, 50])
-
-  const words = [
-    { text: 'THE', cls: 'text-muted font-light text-[clamp(2rem,8vw,5rem)]' },
-    { text: 'ARCHIVE', cls: 'text-primary font-bold text-[clamp(4rem,13vw,12rem)]' },
-    { text: '63', cls: 'text-accent-green font-bold text-[clamp(4rem,13vw,12rem)]' },
-  ]
+  const y = useTransform(scrollYProgress, [0, 1], [0, 120])
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0])
 
   return (
     <section
       ref={ref}
-      className="relative grid min-h-[92vh] grid-cols-1 md:grid-cols-[55%_45%]"
+      className="relative flex min-h-[92vh] items-center justify-center overflow-hidden"
     >
-      {/* Left text */}
-      <div className="flex flex-col justify-center px-6 pb-10 pt-14 md:px-10 md:pb-0 md:pt-0">
-        <div className="leading-[0.85]">
-          {words.map((w, i) => (
-            <motion.h1
-              key={w.text}
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.05 + i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className={`block font-display uppercase tracking-tight ${w.cls}`}
-            >
-              {w.text}
-            </motion.h1>
-          ))}
+      {/* Atmospheric background — the archive rail, deeply darkened */}
+      <motion.div
+        style={reduce ? undefined : { y }}
+        className="absolute inset-0 -top-16 -bottom-16"
+      >
+        <div className="grain-soft h-full w-full">
+          <img
+            src={HERO_IMG}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover opacity-25"
+            onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
+          />
         </div>
+      </motion.div>
+      <div className="absolute inset-0 bg-gradient-to-b from-void via-void/70 to-void" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#000_75%)]" />
+
+      {/* Logo-led content */}
+      <motion.div
+        style={reduce ? undefined : { opacity: fade }}
+        className="relative z-10 flex w-full max-w-5xl flex-col items-center px-6 text-center"
+      >
+        <motion.span
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.05, duration: 0.5 }}
+          className="font-mono text-[10px] uppercase tracking-[0.4em] text-muted md:text-xs"
+        >
+          New &amp; Vintage · Est. Wicklow
+        </motion.span>
+
+        <motion.img
+          src="/archive63-wordmark.png"
+          alt="ARCHIVE63"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 16 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ delay: 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-6 w-full max-w-[280px] sm:max-w-md md:max-w-2xl lg:max-w-3xl"
+        />
 
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.35, duration: 0.5 }}
-          className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-muted"
+          transition={{ delay: 0.45, duration: 0.6 }}
+          className="mt-8 max-w-md font-mono text-[11px] uppercase tracking-[0.25em] text-muted md:text-sm"
         >
-          CURATED DESIGNER &amp; VINTAGE — KILCOOLE, WICKLOW
+          Curated designer &amp; vintage — Kilcoole, Co. Wicklow
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.45, duration: 0.5 }}
-          className="mt-8 flex flex-wrap gap-3"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55, duration: 0.5 }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
           <Link
             to="/shop"
-            className="bg-accent-green px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-widest text-void transition hover:bg-primary"
+            className="bg-accent-green px-8 py-3.5 font-mono text-xs font-bold uppercase tracking-widest text-void transition hover:bg-primary"
           >
             SHOP NOW
           </Link>
           <Link
             to="/drops"
-            className="border border-accent-green px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-widest text-accent-green transition hover:bg-accent-green hover:text-void"
+            className="border border-accent-green px-8 py-3.5 font-mono text-xs font-bold uppercase tracking-widest text-accent-green transition hover:bg-accent-green hover:text-void"
           >
             VIEW DROPS
           </Link>
         </motion.div>
-      </div>
+      </motion.div>
 
-      {/* Right image */}
-      <div className="relative min-h-[50vh] overflow-hidden border-l border-border-subtle md:min-h-full">
-        <motion.div style={reduce ? undefined : { y }} className="absolute inset-0 -top-12 -bottom-12">
-          <div className="grain-soft h-full w-full">
-            <img
-              src={HERO_IMG}
-              alt="Archive63 editorial"
-              className="h-full w-full object-cover"
-              onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
-            />
-          </div>
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-r from-void/40 to-transparent" />
-      </div>
+      {/* Scroll cue */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 0.6 }}
+        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.3em] text-dim"
+      >
+        Scroll
+      </motion.div>
     </section>
   )
 }

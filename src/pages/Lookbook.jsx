@@ -3,14 +3,14 @@ import Reveal from '../components/Reveal.jsx'
 import { useReducedMotion } from '../hooks/useReducedMotion.js'
 
 const HERO =
-  'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1600&q=80'
+  'https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=1600&q=80'
 
 const CHAPTERS = [
   {
     no: '01 / 03',
     title: 'THE COLD ARCHIVE',
     image:
-      'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=80',
+      'https://images.unsplash.com/photo-1506634572416-48cdfe530110?auto=format&fit=crop&w=1400&q=80',
     aspect: 'aspect-[16/9]',
     caption:
       'Wool that remembers the weather. Pieces built for the long Irish winter and the longer life after it.',
@@ -19,7 +19,7 @@ const CHAPTERS = [
     no: '02 / 03',
     title: 'WORN IN, NEVER OUT',
     image:
-      'https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=80',
     aspect: 'aspect-[3/4]',
     caption:
       'Denim, leather and the honest fade of time. We collect the pieces that earned their patina.',
@@ -28,7 +28,7 @@ const CHAPTERS = [
     no: '03 / 03',
     title: 'A POINT OF VIEW',
     image:
-      'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1400&q=80',
+      'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=80',
     aspect: 'aspect-[16/9]',
     caption:
       'Designer and vintage, edited into one voice. This is the archive as we see it.',
@@ -38,11 +38,11 @@ const CHAPTERS = [
 const GRID = [
   'photo-1490481651871-ab68de25d43d',
   'photo-1487412720507-e7ab37603c6f',
-  'photo-1441984904996-e0b6ba687e04',
-  'photo-1492707892479-7bc8d5a4ee93',
-  'photo-1539109136881-3be0616acf4b',
-  'photo-1518049362265-d5b2a6467637',
-  'photo-1502768040783-423da5fd5fa0',
+  'photo-1524504388940-b1c1722653e1',
+  'photo-1506634572416-48cdfe530110',
+  'photo-1529139574466-a303027c1d8b',
+  'photo-1534528741775-53994a69daeb',
+  'photo-1517841905240-472988babdf9',
   'photo-1503342217505-b0a15ec3261c',
   'photo-1488161628813-04466f872be2',
 ].map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`)

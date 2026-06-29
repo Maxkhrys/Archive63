@@ -153,17 +153,13 @@ export default function CartDrawer() {
                   <span className="label-mono text-muted">SUBTOTAL</span>
                   <span className="font-mono text-base text-primary">{cartTotal}</span>
                 </div>
-                <div className="group relative">
-                  <button
-                    disabled
-                    className="w-full cursor-not-allowed bg-accent-green/40 py-3.5 font-mono text-xs font-bold uppercase tracking-widest text-void"
-                  >
-                    CHECKOUT
-                  </button>
-                  <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap border border-border-subtle bg-raised px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted opacity-0 transition group-hover:opacity-100">
-                    Coming soon
-                  </span>
-                </div>
+                <Link
+                  to="/checkout"
+                  onClick={closeCart}
+                  className="block w-full bg-accent-green py-3.5 text-center font-mono text-xs font-bold uppercase tracking-widest text-void transition hover:bg-primary"
+                >
+                  CHECKOUT
+                </Link>
                 <button
                   onClick={closeCart}
                   className="mt-3 w-full border border-border-subtle py-3 font-mono text-xs font-bold uppercase tracking-widest text-primary transition hover:border-accent-green hover:text-accent-green"

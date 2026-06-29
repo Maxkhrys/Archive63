@@ -9,6 +9,7 @@ import CartDrawer from './components/CartDrawer.jsx'
 const Home = lazy(() => import('./pages/Home.jsx'))
 const Shop = lazy(() => import('./pages/Shop.jsx'))
 const Product = lazy(() => import('./pages/Product.jsx'))
+const Checkout = lazy(() => import('./pages/Checkout.jsx'))
 const Drops = lazy(() => import('./pages/Drops.jsx'))
 const Lookbook = lazy(() => import('./pages/Lookbook.jsx'))
 const About = lazy(() => import('./pages/About.jsx'))
@@ -62,6 +63,7 @@ export default function App() {
               <Route path="/" element={<PageShell><Home /></PageShell>} />
               <Route path="/shop" element={<PageShell><Shop /></PageShell>} />
               <Route path="/product/:id" element={<PageShell><Product /></PageShell>} />
+              <Route path="/checkout" element={<PageShell><Checkout /></PageShell>} />
               <Route path="/drops" element={<PageShell><Drops /></PageShell>} />
               <Route path="/lookbook" element={<PageShell><Lookbook /></PageShell>} />
               <Route path="/about" element={<PageShell><About /></PageShell>} />

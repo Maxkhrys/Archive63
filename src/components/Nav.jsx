@@ -105,7 +105,7 @@ export default function Nav() {
             aria-label="ARCHIVE63 home"
             className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0"
           >
-            <Logo className="h-10 w-[130px] md:h-12 md:w-[150px]" />
+            <Logo className="h-7 md:h-9" />
           </Link>
 
           {/* Desktop centre links */}
@@ -164,7 +164,7 @@ export default function Nav() {
             transition={{ duration: 0.2 }}
           >
             <div className="flex h-16 items-center justify-between border-b border-border-subtle px-5">
-              <Logo className="h-10 w-[130px]" />
+              <Logo className="h-7" />
               <button
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
