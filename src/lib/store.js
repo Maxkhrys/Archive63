@@ -114,7 +114,7 @@ function seededDrops() {
       name: 'FW26 — THE COLD ARCHIVE',
       blurb: 'Outerwear, leather and heavy knit. Limited run.',
       image:
-        'https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=80',
       expiresAt: new Date(Date.now() + DAY * 6 + 3600000 * 7).toISOString(),
     },
     {
@@ -122,7 +122,7 @@ function seededDrops() {
       name: 'THE VINTAGE VAULT',
       blurb: 'One-of-one archive finds. Never restocked.',
       image:
-        'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80&sat=-40',
+        'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=1200&q=80',
       expiresAt: new Date(Date.now() + DAY * 2 + 3600000 * 3).toISOString(),
     },
     {
@@ -130,7 +130,7 @@ function seededDrops() {
       name: 'SS26 — SUN-BLEACHED',
       blurb: 'The spring archive. Sold out.',
       image:
-        'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80',
       expiresAt: new Date(Date.now() - DAY * 5).toISOString(),
     },
   ]
