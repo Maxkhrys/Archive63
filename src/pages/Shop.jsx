@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import allProducts from '../data/products.json'
+import { useStore } from '../context/StoreContext.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import { CloseIcon } from '../components/Icons.jsx'
 
@@ -106,6 +106,7 @@ export default function Shop() {
     sizes: [],
   })
   const [sheetOpen, setSheetOpen] = useState(false)
+  const { products: allProducts } = useStore()
   const set = (patch) => setState((s) => ({ ...s, ...patch }))
 
   const filtered = useMemo(() => {
@@ -126,7 +127,7 @@ export default function Shop() {
     else list.sort((a, b) => Number(b.isNew) - Number(a.isNew))
 
     return list
-  }, [state])
+  }, [state, allProducts])
 
   const activeCount =
     (state.category !== 'All' ? 1 : 0) +

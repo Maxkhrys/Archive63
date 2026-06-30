@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import products from '../data/products.json'
+import { useStore } from '../context/StoreContext.jsx'
 import ImageGallery from '../components/ImageGallery.jsx'
 import Accordion from '../components/Accordion.jsx'
 import SizeGuide from '../components/SizeGuide.jsx'
@@ -15,6 +15,7 @@ const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL']
 
 export default function Product() {
   const { id } = useParams()
+  const { products } = useStore()
   const product = products.find((p) => p.id === id)
 
   const { addItem } = useCart()

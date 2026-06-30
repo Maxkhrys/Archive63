@@ -1,8 +1,8 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import products from '../data/products.json'
-import { activeDrops } from '../data/drops.js'
+import { useStore } from '../context/StoreContext.jsx'
+import { splitDrops } from '../lib/store.js'
 import ProductCard from '../components/ProductCard.jsx'
 import Reveal from '../components/Reveal.jsx'
 import CountdownTimer from '../components/CountdownTimer.jsx'
@@ -127,13 +127,16 @@ function SectionLabel({ children }) {
 }
 
 function FeaturedDrops() {
+  const { drops } = useStore()
+  const active = splitDrops(drops).active.slice(0, 3)
+  if (active.length === 0) return null
   return (
     <section className="border-t border-border-subtle px-6 py-16 md:px-10 md:py-20">
       <Reveal>
         <SectionLabel>LATEST DROPS</SectionLabel>
       </Reveal>
       <div className="snap-x-mandatory hide-scrollbar mt-8 flex gap-5 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
-        {activeDrops.map((d, i) => (
+        {active.map((d, i) => (
           <Reveal
             key={d.id}
             delay={i * 0.08}
@@ -149,15 +152,9 @@ function FeaturedDrops() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-void via-void/20 to-transparent" />
               <div className="absolute left-4 top-4">
-                {d.live ? (
-                  <span className="inline-flex items-center gap-2 bg-accent-green px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-void">
-                    LIVE NOW
-                  </span>
-                ) : (
-                  <span className="border border-primary/60 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-primary">
-                    DROPPING SOON
-                  </span>
-                )}
+                <span className="inline-flex items-center gap-2 bg-accent-green px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-void">
+                  LIVE NOW
+                </span>
               </div>
               <div className="absolute inset-x-4 bottom-4">
                 <h3 className="font-display text-2xl font-bold uppercase leading-tight text-primary">
@@ -174,6 +171,7 @@ function FeaturedDrops() {
 }
 
 function NewArrivals() {
+  const { products } = useStore()
   const items = products.filter((p) => p.isNew).slice(0, 4)
   return (
     <section className="border-t border-border-subtle px-6 py-16 md:px-10 md:py-20">
@@ -231,6 +229,7 @@ function EditorialFeature() {
 }
 
 function CataloguePreview() {
+  const { products } = useStore()
   const items = products.slice(0, 8)
   return (
     <section className="border-t border-border-subtle px-6 py-16 md:px-10 md:py-20">

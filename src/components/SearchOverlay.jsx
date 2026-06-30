@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import products from '../data/products.json'
+import { useStore } from '../context/StoreContext.jsx'
 import { formatPrice } from '../lib/format.js'
 import { CloseIcon, SearchIcon } from './Icons.jsx'
 
 export default function SearchOverlay({ open, onClose }) {
   const [query, setQuery] = useState('')
+  const { products } = useStore()
 
   useEffect(() => {
     if (!open) setQuery('')
@@ -29,7 +30,7 @@ export default function SearchOverlay({ open, onClose }) {
           .includes(q)
       )
       .slice(0, 6)
-  }, [query])
+  }, [query, products])
 
   return (
     <AnimatePresence>

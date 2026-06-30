@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { activeDrops, pastDrops } from '../data/drops.js'
+import { useStore } from '../context/StoreContext.jsx'
+import { splitDrops } from '../lib/store.js'
 import CountdownTimer from '../components/CountdownTimer.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { CloseIcon } from '../components/Icons.jsx'
@@ -102,16 +103,10 @@ function ActiveDropCard({ drop, onNotify, index }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent" />
         <div className="absolute left-5 top-5">
-          {drop.live ? (
-            <span className="inline-flex items-center gap-2 bg-accent-green px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-void">
-              <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-void" />
-              LIVE NOW
-            </span>
-          ) : (
-            <span className="border border-primary/60 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-primary">
-              UPCOMING
-            </span>
-          )}
+          <span className="inline-flex items-center gap-2 bg-accent-green px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-void">
+            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-void" />
+            LIVE NOW
+          </span>
         </div>
       </div>
 
@@ -119,9 +114,12 @@ function ActiveDropCard({ drop, onNotify, index }) {
         <h3 className="font-display text-2xl font-bold uppercase leading-tight text-primary">
           {drop.name}
         </h3>
-        <p className="mt-2 text-sm text-muted">{drop.blurb}</p>
-        <div className="mt-5">
-          <CountdownTimer targetDate={drop.targetDate} />
+        {drop.blurb && <p className="mt-2 text-sm text-muted">{drop.blurb}</p>}
+        <p className="mt-5 font-mono text-[10px] uppercase tracking-widest text-muted">
+          Ends in
+        </p>
+        <div className="mt-2">
+          <CountdownTimer targetDate={drop.expiresAt} />
         </div>
         <button
           onClick={() => onNotify(drop)}
@@ -135,7 +133,17 @@ function ActiveDropCard({ drop, onNotify, index }) {
 }
 
 export default function Drops() {
+  const { drops } = useStore()
   const [notifyDrop, setNotifyDrop] = useState(null)
+  const [, force] = useState(0)
+
+  // Re-render periodically so a drop moves to "previous" the moment it expires.
+  useEffect(() => {
+    const id = setInterval(() => force((n) => n + 1), 15000)
+    return () => clearInterval(id)
+  }, [])
+
+  const { active, past } = splitDrops(drops)
 
   return (
     <div className="px-6 py-14 md:px-10 md:py-16">
@@ -152,44 +160,52 @@ export default function Drops() {
       {/* Active */}
       <section className="py-14">
         <h2 className="label-mono mb-8 text-muted">ACTIVE DROPS</h2>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {activeDrops.map((d, i) => (
-            <ActiveDropCard key={d.id} drop={d} index={i} onNotify={setNotifyDrop} />
-          ))}
-        </div>
+        {active.length === 0 ? (
+          <p className="font-mono text-sm text-dim">
+            No live drops right now — check back soon.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {active.map((d, i) => (
+              <ActiveDropCard key={d.id} drop={d} index={i} onNotify={setNotifyDrop} />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Past */}
-      <section className="border-t border-border-subtle py-14">
-        <h2 className="label-mono mb-8 text-muted">PREVIOUS DROPS</h2>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {pastDrops.map((d, i) => (
-            <Reveal
-              key={d.id}
-              delay={i * 0.06}
-              className="relative aspect-[16/10] overflow-hidden border border-border-subtle"
-            >
-              <img
-                src={d.image}
-                alt={d.name}
-                loading="lazy"
-                className="h-full w-full object-cover opacity-50 grayscale"
-                onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
-              />
-              <div className="absolute inset-0 grid place-items-center bg-void/50">
-                <div className="text-center">
-                  <span className="font-display text-3xl font-bold uppercase tracking-tight text-primary/80">
-                    SOLD OUT
-                  </span>
-                  <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-muted">
-                    {d.name}
-                  </p>
+      {past.length > 0 && (
+        <section className="border-t border-border-subtle py-14">
+          <h2 className="label-mono mb-8 text-muted">PREVIOUS DROPS</h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {past.map((d, i) => (
+              <Reveal
+                key={d.id}
+                delay={i * 0.06}
+                className="relative aspect-[16/10] overflow-hidden border border-border-subtle"
+              >
+                <img
+                  src={d.image}
+                  alt={d.name}
+                  loading="lazy"
+                  className="h-full w-full object-cover opacity-50 grayscale"
+                  onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
+                />
+                <div className="absolute inset-0 grid place-items-center bg-void/50">
+                  <div className="text-center">
+                    <span className="font-display text-3xl font-bold uppercase tracking-tight text-primary/80">
+                      SOLD OUT
+                    </span>
+                    <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-muted">
+                      {d.name}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       <AnimatePresence>
         {notifyDrop && (

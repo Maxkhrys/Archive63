@@ -34,6 +34,15 @@ borders, thin green scrollbar.
 ## Routes
 
 `/` · `/shop` · `/product/:id` · `/drops` · `/lookbook` · `/about` · `/contact`
+· `/checkout` · `/admin`
+
+## Admin panel
+
+`/admin` lets staff manage clothes (price, sizes, images, flags) and drops (with
+an expiry timer that auto-moves the drop to "Previous" when it ends). Data is
+stored in **Supabase** when configured, otherwise in a localStorage demo mode
+(login password `archive63`). See [ADMIN_SETUP.md](ADMIN_SETUP.md) for the full
+Supabase setup (schema, auth, env vars).
 
 ## Develop
 
