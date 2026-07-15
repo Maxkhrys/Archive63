@@ -15,7 +15,6 @@ const Lookbook = lazy(() => import('./pages/Lookbook.jsx'))
 const About = lazy(() => import('./pages/About.jsx'))
 const Contact = lazy(() => import('./pages/Contact.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
-const Admin = lazy(() => import('./pages/admin/Admin.jsx'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -48,13 +47,24 @@ function PageShell({ children }) {
 
 export default function App() {
   const location = useLocation()
+  const isAdminRoute = location.pathname.startsWith('/admin')
 
-  // Admin runs on its own full-screen layout, outside the storefront chrome.
-  if (location.pathname.startsWith('/admin')) {
+  useEffect(() => {
+    if (isAdminRoute) {
+      window.location.replace('https://aurelo.ie/admin/login')
+    }
+  }, [isAdminRoute])
+
+  if (isAdminRoute) {
     return (
-      <Suspense fallback={<PageFallback />}>
-        <Admin />
-      </Suspense>
+      <div className="grid min-h-screen place-items-center bg-void px-6 text-center">
+        <div>
+          <span className="label-mono animate-pulse text-accent-green">OPENING AURELO OS…</span>
+          <p className="mt-4 max-w-sm font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+            Archive63 stock, orders and staff now live in the connected Aurelo workspace.
+          </p>
+        </div>
+      </div>
     )
   }
 
